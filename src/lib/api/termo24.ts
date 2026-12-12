@@ -72,6 +72,7 @@ export const useTermo24Devices = ({
                       acc.input.qty++;
                       acc.output.sum += cur.output;
                       acc.output.qty++;
+                      return acc;
                   },
                   {input: {sum: 0, qty: 0}, output: {sum: 0, qty: 0}}
               )
