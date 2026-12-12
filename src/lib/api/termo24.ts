@@ -81,7 +81,7 @@ export const useTermo24Devices = ({
                   method: 'POST',
                   body: JSON.stringify({
                       device_id: id,
-                      timestamp: Math.floor(Date.now() / 1000);
+                      timestamp: Math.floor(Date.now() / 1000),
                       input_temp: +input.toFixed(2),
                       output_temp: +output.toFixed(2),
                       status: 1
