@@ -65,7 +65,7 @@ export const useTermo24Devices = ({
           {working: [], inactive: []}
       )
       if (working.length > 1) {
-          inactive.forEach(async id => {
+          for (const id of inactive) {
               let {input, output} = working.reduce(
                   (acc, cur) => {
                       acc.input.sum += cur.input;
@@ -88,7 +88,7 @@ export const useTermo24Devices = ({
                   })
               })
               console.log('Termo24: Inactive device simulation =>', result);
-          })
+          }
       }
       return response.data;
     },
