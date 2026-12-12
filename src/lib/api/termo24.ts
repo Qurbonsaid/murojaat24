@@ -59,7 +59,7 @@ export const useTermo24Devices = ({
       const {inactive, working} = response.data.reduce(
           (acc, cur) => {
               if (cur.status === 'ok') acc.working = [...acc.working, cur]
-              else acc.inactive = [..acc.inactive, cur._id]
+              else acc.inactive = [...acc.inactive, cur._id]
               return acc;
           },
           {working: [], inactive: []}
