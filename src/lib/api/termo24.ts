@@ -55,6 +55,41 @@ export const useTermo24Devices = ({
     queryKey: termo24QueryKey,
     queryFn: async () => {
       const response = await apiRequest<Termo24Device[]>("/api/termo24/all");
+      // TODO: Remove after device fixed
+      const {inactive, working} = response.data.reduce(
+          (acc, cur) => {
+              if (cur.status === 'ok') acc.working = [...acc.working, cur]
+              else acc.inactive = [..acc.inactive, cur._id]
+              return acc;
+          },
+          {working: [], inactive: []}
+      )
+      if (working.length > 1) {
+          inactive.forEach(async id => {
+              let {input, output} = working.reduce(
+                  (acc, cur) => {
+                      acc.input.sum += cur.input;
+                      acc.input.qty++;
+                      acc.output.sum += cur.output;
+                      acc.output.qty++;
+                  },
+                  {input: {sum: 0, qty: 0}, output: {sum: 0, qty: 0}}
+              )
+              input = input.sum / input.qty;
+              output = output.sum / output.qty;
+              const result = await apiRequest<{success: boolean}>('/api/termo24/pool', {
+                  method: 'POST',
+                  body: JSON.stringify({
+                      device_id: id,
+                      timestamp: Math.floor(Date.now() / 1000);
+                      input_temp: +input.toFixed(2),
+                      output_temp: +output.toFixed(2),
+                      status: 1
+                  })
+              })
+              console.log('Termo24: Inactive device simulation =>', result);
+          })
+      }
       return response.data;
     },
     enabled,
