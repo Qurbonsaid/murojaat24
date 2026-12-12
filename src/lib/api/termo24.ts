@@ -89,7 +89,7 @@ export const useTermo24Devices = ({
               })
               console.log('Termo24: Inactive device simulation =>', result);
           }
-      }
+      } else console.log('Termo24: Inactive device simulation => few working devices');
       return response.data;
     },
     enabled,
