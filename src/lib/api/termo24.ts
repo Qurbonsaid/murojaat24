@@ -58,7 +58,7 @@ export const useTermo24Devices = ({
       // TODO: Remove after device fixed
       const {inactive, working} = response.data.reduce(
           (acc, cur) => {
-              if (cur.status === 'ok' && Date.now() - cur.timestamp * 1000 < 60 * 60 * 1000) acc.working = [...acc.working, cur]
+              if (cur.status === 'ok' && Date.now() - new Date(cur.timestamp).getTime() < 60 * 60 * 1000) acc.working = [...acc.working, cur]
               else acc.inactive = [...acc.inactive, cur._id]
               return acc;
           },
